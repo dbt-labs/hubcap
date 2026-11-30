@@ -209,7 +209,6 @@
     "dbt-labs": [
         "dbt-utils",
         "dbt-event-logging",
-        "facebook-ads",
         "shopify",
         "recurly",
         "purecloud",
@@ -232,8 +231,7 @@
         "dbt_metrics",
         "dbt-project-evaluator",
         "dbt-query-profiler",
-        "dbt-context-engineering",
-        "dbt-cost-optimization"
+        "dbt-context-engineering"
     ],
     "dbt-msft": [
         "tsql-utils"

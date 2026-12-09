@@ -494,6 +494,9 @@
         "dbt-snowplow-unified",
         "dbt-snowplow-attribution"
     ],
+    "snowplow-incubator": [
+        "dbt-snowplow-agent-analytics"
+    ],
     "splitgraph": [
         "ab2ft_stripe"
     ],

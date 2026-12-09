@@ -168,6 +168,9 @@
     "brooklyn-data": [
         "dbt_artifacts"
     ],
+    "bzucker4": [
+        "dbt-artifacts-obs-lite"
+    ],
     "calogica": [
         "dbt-date",
         "dbt-expectations"

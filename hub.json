@@ -89,6 +89,9 @@
     "MaterializeInc": [
         "materialize-dbt-utils"
     ],
+    "Mattbusel": [
+        "dbt_llm_prices"
+    ],
     "Matts52": [
         "dbt-ml-inline-preprocessing",
         "dbt-set-similarity",

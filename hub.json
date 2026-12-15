@@ -555,5 +555,8 @@
     ],
     "UniRate-API": [
         "dbt-unirate"
+    ],
+    "gannetdata": [
+        "dbt-gannet"
     ]
 }

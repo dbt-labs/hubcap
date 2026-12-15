@@ -550,13 +550,13 @@
     "datooine": [
         "dbt-buckets"
     ],
+    "gannetdata": [
+        "dbt-gannet"
+    ],
     "teoria": [
         "dbt-iceberg-utils"
     ],
     "UniRate-API": [
         "dbt-unirate"
-    ],
-    "gannetdata": [
-        "dbt-gannet"
     ]
 }

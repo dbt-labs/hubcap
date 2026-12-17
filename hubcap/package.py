@@ -304,17 +304,16 @@ def commit_version_updates_to_hub(
             # major side effect is to commit on a new branch package updates
             branch_name, org_name, package_name = task.run(hub_dir_path, pr_strategy)
             res[branch_name] = {"org": org_name, "repo": package_name}
-
-            # good house keeping
-            os.chdir(hub_dir_path)
-            cmd = f"git checkout --force {default_branch}"
-            run_cmd(cmd)
         except Exception as e:
             logging.error(
                 f"Failed to commit version updates for {task.package_name}: {str(e)}"
             )
             failed_tasks.append(f"{task.github_username}/{task.github_repo_name}")
-            continue
+        finally:
+            # reset to a clean default branch before the next package
+            os.chdir(hub_dir_path)
+            run_cmd(f"git checkout --force {default_branch}")
+            run_cmd("git clean -fd")
 
     if failed_tasks:
         logging.warning(

@@ -154,6 +154,7 @@ def parse_require_dbt_version(repo_dir) -> List[str]:
         return []
 
 
+# Keep in sync with `VERSION_SPEC` in https://github.com/dbt-labs/hub.getdbt.com/blob/master/scripts/validate_package_records.py
 VERSION_SPEC = re.compile(
     r"^\s*(>=|<=|>|<|==|=|!=|~=)?\s*v?\d+(\.\d+){0,2}[0-9A-Za-z.+\-]*\s*$"
 )

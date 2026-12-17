@@ -154,6 +154,21 @@ def parse_require_dbt_version(repo_dir) -> List[str]:
         return []
 
 
+# Keep in sync with `VERSION_SPEC` in https://github.com/dbt-labs/hub.getdbt.com/blob/master/scripts/validate_package_records.py
+VERSION_SPEC = re.compile(
+    r"^\s*(>=|<=|>|<|==|=|!=|~=)?\s*v?\d+(\.\d+){0,2}[0-9A-Za-z.+\-]*\s*$"
+)
+
+
+def validate_require_dbt_version(requirements) -> None:
+    """Raise unless require-dbt-version is a version range or a list of them"""
+    items = [requirements] if isinstance(requirements, str) else requirements
+    if not isinstance(items, list) or not all(
+        isinstance(item, str) and VERSION_SPEC.match(item) for item in items
+    ):
+        raise PackageError(f"invalid require-dbt-version: {requirements!r}")
+
+
 def parse_pkgs(repo_dir) -> List[Dict[str, Any]]:
     """Parse packages.yml or dependencies.yml with error handling"""
     try:

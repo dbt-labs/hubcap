@@ -154,6 +154,20 @@ def parse_require_dbt_version(repo_dir) -> List[str]:
         return []
 
 
+VERSION_SPEC = re.compile(
+    r"^\s*(>=|<=|>|<|==|=|!=|~=)?\s*v?\d+(\.\d+){0,2}[0-9A-Za-z.+\-]*\s*$"
+)
+
+
+def validate_require_dbt_version(requirements) -> None:
+    """Raise unless require-dbt-version is a version range or a list of them"""
+    items = [requirements] if isinstance(requirements, str) else requirements
+    if not isinstance(items, list) or not all(
+        isinstance(item, str) and VERSION_SPEC.match(item) for item in items
+    ):
+        raise PackageError(f"invalid require-dbt-version: {requirements!r}")
+
+
 def parse_pkgs(repo_dir) -> List[Dict[str, Any]]:
     """Parse packages.yml or dependencies.yml with error handling"""
     try:
@@ -304,17 +318,16 @@ def commit_version_updates_to_hub(
             # major side effect is to commit on a new branch package updates
             branch_name, org_name, package_name = task.run(hub_dir_path, pr_strategy)
             res[branch_name] = {"org": org_name, "repo": package_name}
-
-            # good house keeping
-            os.chdir(hub_dir_path)
-            cmd = f"git checkout --force {default_branch}"
-            run_cmd(cmd)
         except Exception as e:
             logging.error(
                 f"Failed to commit version updates for {task.package_name}: {str(e)}"
             )
             failed_tasks.append(f"{task.github_username}/{task.github_repo_name}")
-            continue
+        finally:
+            # reset to a clean default branch before the next package
+            os.chdir(hub_dir_path)
+            run_cmd(f"git checkout --force {default_branch}")
+            run_cmd("git clean -fd")
 
     if failed_tasks:
         logging.warning(

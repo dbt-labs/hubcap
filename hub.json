@@ -550,6 +550,9 @@
     "datooine": [
         "dbt-buckets"
     ],
+    "gannetdata": [
+        "dbt-gannet"
+    ],
     "teoria": [
         "dbt-iceberg-utils"
     ],

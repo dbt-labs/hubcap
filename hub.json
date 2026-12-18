@@ -472,6 +472,9 @@
     "sdebruyn": [
         "dbt-duckdb-utils"
     ],
+    "seroy": [
+        "dbt-test-baseline"
+    ],
     "sgoley": [
         "dbt-postgres-utils"
     ],

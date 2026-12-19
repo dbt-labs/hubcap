@@ -110,6 +110,9 @@
     "Montreal-Analytics": [
         "dbt-snowflake-utils"
     ],
+    "Paymos-labs": [
+        "dbt_paymos"
+    ],
     "Saras-Daton": [
         "currency_exchange_rates",
         "AmazonSellerCentral",

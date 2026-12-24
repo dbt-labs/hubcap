@@ -184,6 +184,7 @@ class UpdateTask(object):
             git_helper.run_cmd(f"git checkout --force tags/{tag}")
             packages = package.parse_pkgs(Path(os.getcwd()))
             require_dbt_version = package.parse_require_dbt_version(Path(os.getcwd()))
+            package.validate_require_dbt_version(require_dbt_version)
             conformance_result: Optional[
                 FusionConformanceResult
             ] = self.run_parse_conformance(str(tag), self.fusion_binary_path)

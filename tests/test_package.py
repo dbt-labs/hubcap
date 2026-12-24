@@ -146,6 +146,45 @@ class TestParseRequireDbtVersion:
         assert versions == ">1.0.0"
 
 
+class TestValidateRequireDbtVersion:
+    """Tests for the require-dbt-version guard applied before a record is written."""
+
+    @pytest.mark.parametrize(
+        "requirements",
+        [
+            [],
+            [">=1.3.0", "<2.0.0"],
+            ">=1.0.0",
+            "1.5.0",
+            ">=1.0.0-rc1",
+            ["<v2.0.0"],
+        ],
+    )
+    def test_accepts_version_ranges(self, requirements):
+        """Values in the shape dbt_project.yml allows are accepted."""
+        package.validate_require_dbt_version(requirements)
+
+    @pytest.mark.parametrize(
+        "requirements",
+        [
+            "<script>hello(1)</script>",
+            [">=1.0.0", "<b>bold</b>"],
+            '>=1.0.0"',
+            "",
+            "latest",
+            1,
+            {"min": "1.0.0"},
+            [1.5],
+            None,
+        ],
+    )
+    def test_rejects_anything_else(self, requirements):
+        """Markup, non-version strings and other types are refused."""
+        with pytest.raises(package.PackageError) as exc_info:
+            package.validate_require_dbt_version(requirements)
+        assert "invalid require-dbt-version" in str(exc_info.value)
+
+
 class TestParsePkgs:
     """Tests for parse_pkgs function."""
 

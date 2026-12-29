@@ -434,6 +434,9 @@
     "lalalilo": [
         "athena-utils"
     ],
+    "mailwoman": [
+        "dbt-mailwoman"
+    ],
     "masthead-data": [
         "dbt-reservations"
     ],

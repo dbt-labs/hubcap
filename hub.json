@@ -555,5 +555,8 @@
     ],
     "UniRate-API": [
         "dbt-unirate"
-    ]
+    ],
+        "akshaysharma1088": [
+        "dbt-dataranger"
+    ],
 }
